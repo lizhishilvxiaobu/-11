@@ -1,0 +1,26 @@
+
+.npc-heyi-hello {
+    position: absolute;
+    /* Position: Middle-ish Top-Right */
+    top: 25%; 
+    right: 30%; /* Moved left from 25% */
+    z-index: 15; /* Above most elements */
+    pointer-events: none; /* Allow clicking through if needed, remove if clickable */
+}
+
+.npc-heyi-hello img {
+    /* Adjust size as needed */
+    max-width: 105px; /* Reduced by 30% from 150px */
+    height: auto;
+    
+    /* Optional: Add a subtle floating animation */
+    animation: float-hello 3s ease-in-out infinite;
+    
+    /* Optional: Remove black background if needed (uncomment below) */
+    /* mix-blend-mode: screen; */
+}
+
+@keyframes float-hello {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

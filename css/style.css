@@ -1,0 +1,122 @@
+* {
+	padding: 0;
+	margin: 0;
+}
+html, body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden; /* 防止出现滚动条 */
+	background: #000; /* 黑色背景填充留白 */
+}
+
+/* 游戏主容器 */
+.wrap {
+	width: 1024px;
+	height: 768px;
+	background: url(../img/1_100804231616_12.jpg) no-repeat center center;
+	background-size: 100% 100%; /* 背景拉伸填满容器 */
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform-origin: center center;
+	/* 默认缩放，稍后用 JS 动态计算 */
+	/* transform: translate(-50%, -50%) scale(1); */ 
+}
+
+ul {
+	list-style: none;
+	width: 760px;
+	overflow: visible; /* 允许作物超出格子 */
+	position: absolute;
+	top: 360px; /* 300px -> 360px (Move down) */
+	left: 200px; /* 170px -> 200px (Move right) */
+	/* margin 不再适用绝对定位场景 */
+}
+
+ul li {
+	width: 150px;
+	height: 87px;
+	margin: 20px;
+	float: left;
+	position: relative;
+	cursor: pointer; /* 增加手型 */
+}
+
+/* 作物图片 */
+ul li img:nth-child(2){
+	position: absolute;
+	left: -43px;
+	top: -60px; /* 调整作物位置，使其站在土地上 */
+	display: none;
+	pointer-events: none; /* 防止遮挡土地点击 */
+}
+
+/* 底部操作栏容器 */
+.container {
+	width: 450px;
+	height: 60px;
+	position: absolute;
+	left: 50%;
+	margin-left: -225px;
+	bottom: 20px;
+	background-color: rgba(149, 86, 36, 0.9); /* 半透明背景 */
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+	border: 2px solid #5D3313;
+	z-index: 100;
+}
+
+.operate {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+}
+
+.operate button {
+	border: 0;
+	font-family: "Microsoft yahei", sans-serif;
+	color: #FEE16C;
+	font-weight: 800;
+	text-shadow: 1px 1px 0 #472E15, -1px -1px 0 #472E15; /* 兼容性更好的描边 */
+	font-size: 14px;
+	width: 60px;
+	height: 50px;
+	line-height: 90px; /* 文字置底 */
+	outline: none;
+	background-size: contain !important;
+	background-position: center top !important;
+	background-repeat: no-repeat !important;
+	transition: transform 0.1s;
+}
+
+.operate button:hover {
+	cursor: pointer;
+	transform: scale(1.1);
+	filter: brightness(1.2);
+}
+
+.operate button:active {
+	transform: scale(0.95);
+}
+
+.operate button:nth-child(1){ background-image: url(../img/bo.png); }
+.operate button:nth-child(2){ background-image: url(../img/shoutao.png); }
+.operate button:nth-child(3){ background-image: url(../img/chanzi.png); }
+.operate button:nth-child(4){ background-image: url(../img/quanshou.png); }
+
+/* 跟随鼠标的工具图标 */
+.util {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none; /* 不阻挡点击 */
+	z-index: 999;
+	display: none; /* 默认隐藏 */
+}
+
+.util img {
+	position: absolute;
+	transform: translate(-50%, -50%); /* 图标中心对齐鼠标 */
+}

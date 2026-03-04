@@ -1,0 +1,78 @@
+/* He Yi NPC */
+.npc-heyi {
+    position: absolute;
+    top: 10px; /* Move to top */
+    right: 10px; /* Move to right */
+    left: auto; /* Reset left */
+    z-index: 20; /* Ensure it's on top of everything */
+    width: 100px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.npc-heyi:hover {
+    transform: scale(1.1);
+}
+
+.npc-heyi img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    /* Remove drop-shadow temporarily as it might highlight the box */
+    /* filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); */
+    
+    /* Attempt to remove black background via blending */
+    /* If the image has a solid black background, this will make it transparent */
+    mix-blend-mode: screen; 
+    
+    /* Add a waving animation */
+    animation: wave-hand 2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+/* ... existing bubble styles ... */
+.npc-heyi .bubble {
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.3s, top 0.3s;
+    /* Ensure bubble stays opaque */
+    mix-blend-mode: normal; 
+}
+
+/* Bubble tail */
+.npc-heyi .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px 6px 0;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.npc-heyi:hover .bubble {
+    opacity: 1;
+    top: -50px;
+}
+
+@keyframes wave-hand {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(5deg); }
+}

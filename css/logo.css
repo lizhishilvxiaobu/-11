@@ -1,0 +1,20 @@
+/* Logo Container */
+.game-logo {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through */
+    line-height: 0; /* Remove extra space below image */
+}
+
+.game-logo img {
+    /* Adjust size as needed */
+    max-width: 200px; 
+    height: auto;
+    
+    /* Optional: Add a subtle drop shadow to make it pop */
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+    
+    /* No animation */
+}

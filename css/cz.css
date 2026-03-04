@@ -1,0 +1,23 @@
+
+.npc-cz {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through */
+    line-height: 0; /* Remove extra space below image */
+}
+
+.npc-cz img {
+    /* Adjust size as needed, e.g., max-width */
+    max-width: 200px; 
+    height: auto;
+    
+    /* Optional: Add a subtle animation */
+    /* animation: float-cz 3s ease-in-out infinite; */
+}
+
+@keyframes float-cz {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
